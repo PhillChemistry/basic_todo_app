@@ -1,0 +1,43 @@
+OBJECT RELATIONAL MODEL:
+
+    +-----------------+
+    | Tables_in_todos |
+    +-----------------+
+    | todos           |
+    | users           |
+    +-----------------+
+
+    +---------------+--------------+------+-----+---------+----------------+
+    | Field         | Type         | Null | Key | Default | Extra          |
+    +---------------+--------------+------+-----+---------+----------------+
+    | ui            | int          | NO   | PRI | NULL    | auto_increment |
+    | content       | text         | NO   |     | NULL    |                |
+    | is_finished   | tinyint(1)   | YES  |     | 0       |                |
+    | by_user       | varchar(255) | NO   |     | NULL    |                |
+    | first_created | datetime     | NO   |     | NULL    |                |
+    | time_finished | datetime     | YES  |     | NULL    |                |
+    +---------------+--------------+------+-----+---------+----------------+
+
+    +------------+--------------+------+-----+---------+----------------+
+    | Field      | Type         | Null | Key | Default | Extra          |
+    +------------+--------------+------+-----+---------+----------------+
+    | id         | int          | NO   | PRI | NULL    | auto_increment |
+    | first_name | varchar(255) | YES  |     | NULL    |                |
+    | last_name  | varchar(255) | YES  |     | NULL    |                |
+    | user_name  | varchar(255) | NO   |     | NULL    |                |
+    | password   | varchar(255) | NO   |     | NULL    |                |
+    | email      | varchar(255) | YES  |     | NULL    |                |
+    +------------+--------------+------+-----+---------+----------------+
+
+
+Description of the backend:
+    - User Account Creation (Sign-Up):
+        - Validate whether the data given by the user is valid
+        - If so, create a new account
+    - User Log-In:
+        - Validate the given account information. If valid, sent OK.
+    - Tasks:
+        - Display the open tasks for a user
+        - Allow for task creation by the user
+        - Display the finished tasks
+
